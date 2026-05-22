@@ -1,0 +1,194 @@
+spring:
+  application:
+    name: Backend
+  liquibase:
+    change-log: classpath:db/changelog/master.xml
+    enabled: true
+  jpa:
+    # Disable Open Session In View so EntityManager/connection are not held across the whole HTTP request
+    open-in-view: false
+
+# Server configuration
+server:
+  port: ${authentication.port:8080}
+
+auth:
+  base-url: ${auth.base.url:http://localhost:8083}
+  public-key-endpoint: /api/auth/public-key
+  api-key: ${auth.api.key:secret}
+
+subscription:
+  base-url: ${SUBSCRIPTION_BASE_URL:http://localhost:8084}
+
+# CORS Configuration
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:8080}
+  allowed-methods: GET,POST,OPTIONS
+  mapping: /api/**
+
+cache:
+  attraction:
+    agent:
+      ttl: PT1H
+      max-size: 1000
+
+mock:
+  storage-path: "local-mocks"
+  nodes:
+    assistant:
+      enabled: false
+    preference:
+      enabled: false
+    coordinator:
+      enabled: false
+
+app:
+  graph:
+    thread-pool-size: 30
+
+langchain:
+  models:
+    providers:
+      openai:
+        type: OPENAI
+        api-key: ${OPENAI_API_KEY}
+        base-url: "https://api.openai.com/v1"
+      lm-studio:
+        type: LM_STUDIO
+        base-url: "http://localhost:1234/v1"
+        api-key: "not-needed"
+    definitions:
+      gpt-4o-mini:
+        provider: OPENAI
+        model-name: gpt-4o-mini
+        temperature: 0.3
+        log-requests: false
+        log-responses: false
+        timeout: 180s
+      gpt-4o:
+        provider: OPENAI
+        model-name: gpt-4o
+        temperature: 0.3
+        log-requests: false
+        log-responses: false
+        timeout: 180s
+      gpt-5-mini:
+        provider: OPENAI
+        model-name: gpt-5-mini
+        temperature: 1
+        log-requests: false
+        log-responses: false
+        timeout: 7200s
+      gpt-oss:
+        provider: LM_STUDIO
+        model-name: gpt-oss-20b
+        temperature: 0.7
+        log-requests: true
+        log-responses: true
+  agent-settings:
+    default-model: "gpt-5-mini"
+    default-model-fallback-strategy: "DEFAULT_MODEL"
+    agents:
+      assistant:
+        model: "gpt-4o-mini"
+        model-fallback-strategy: "THROW_ERROR"
+        knowledge-tools:
+          - "getPersistedPreferences"
+        tasks:
+          general:
+            type: FILE
+      preference:
+        model: "gpt-4o-mini"
+        model-fallback-strategy: "THROW_ERROR"
+        tools:
+          - "savePreferences"
+          - "removePreferences"
+        knowledge-tools:
+          - "getLocalPreferences"
+        tasks:
+          general:
+            type: FILE
+          conversation:
+            type: FILE
+          analysis:
+            type: FILE
+      coordinator:
+        tasks:
+          general:
+            type: FILE
+          refine_preferences:
+            type: FILE
+          split_domains:
+            type: FILE
+      activity-classifier:
+        knowledge-tools:
+          - "attractionAgentNames"
+        tasks:
+          general:
+            type: FILE
+      hotel-subagent:
+        tools:
+          - "serpApiHotelSearch"
+        tasks:
+          general:
+            type: FILE
+      flight-subagent:
+        tools:
+          - "serpApiFlightSearch"
+        tasks:
+          general:
+            type: FILE
+      activity-subagent:
+        tools:
+          - "linkupSearch"
+        tasks:
+          general:
+            type: FILE
+      walk-subagent:
+        tools:
+          - "getWalkingDirections"
+        tasks:
+          general:
+            type: FILE
+      transit-subagent:
+        tools:
+          - "getTransitDirections"
+        tasks:
+          general:
+            type: FILE
+      drive-subagent:
+        tools:
+          - "getDrivingDirections"
+        tasks:
+          general:
+            type: FILE
+      bicycle-subagent:
+        tools:
+          - "getBicyclingDirections"
+        tasks:
+          general:
+            type: FILE
+      accommodation-domain:
+        tasks:
+          general:
+            type: FILE
+          ranking:
+            type: FILE
+          acceptance:
+            type: FILE
+      activity-domain:
+        tasks:
+          general:
+            type: FILE
+          ranking:
+            type: FILE
+          acceptance:
+            type: FILE
+      transportation-domain:
+        tasks:
+          general:
+            type: FILE
+          ranking:
+            type: FILE
+          acceptance:
+            type: FILE

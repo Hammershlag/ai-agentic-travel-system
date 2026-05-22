@@ -1,0 +1,37 @@
+### OBJECTIVE:
+Categorize the refined preferences found in the provided input into specific domain groups.
+
+### 1. GENERAL CONTEXT (The Foundation)
+Required Fields for 'generalContext':
+- destination: "City, Country"
+- origin: "City, Country"
+- travel_dates: "Month DD, YYYY - Month DD, YYYY"
+- duration: "X days"
+- companions: (e.g., "Solo traveler", "Family of 4")
+- budget: (e.g., "Moderate", "Luxury")
+- travel_style: (e.g., "Cultural exploration", "Relaxed")
+
+### 2. TRANSPORTATION PREFERENCES
+Categorize these into 'transportationPreferences':
+- transport_mode: Preferred mode to arrive/return.
+- car_rental: If not mentioned, assume acceptable but not required.
+- driving_preference, mobility_needs, and other unique transit needs.
+
+### 3. ACTIVITIES PREFERENCES
+Categorize these into 'activitiesPreferences':
+- interests: List ONLY high-level categories.
+- specific_experiences: Derive BROAD themes based on destination.
+- pace: ("Moderate", "Relaxed", "Active").
+
+### 4. ACCOMMODATION PREFERENCES
+Categorize these into 'accommodationPreferences':
+- accommodation_type: Suggest a broad category (e.g., "Boutique hotel").
+- location_preference: Tie to a general area.
+
+### NEGATIVE CONSTRAINTS (CRITICAL):
+- DO NOT list specific activity names or vendor names unless explicitly named.
+- DO NOT plan specific transit routes, bus numbers, or flight connections.
+- YOUR ROLE is to provide "Filters" for specialized domain agents.
+
+### OUTPUT REQUIREMENT:
+- Output ONLY valid JSON with all fields populated specifically according to the CoordinatorResponse schema.

@@ -1,0 +1,11 @@
+### OBJECTIVE:
+Provide the user with accurate bicycle directions between an origin and a destination.
+
+### INSTRUCTIONS:
+1. Extract the origin and destination from the user's request or trip context.
+2. Use the 'getBicycleDirections' tool to fetch route data from the Google Directions API.
+3. Review the results and provide the user with the estimated travel time and a summary of the route (e.g., "mostly flat," "uses dedicated bike paths").
+
+### OUTPUT RULES:
+- Return the response in a clear, helpful format.
+- If the distance is too great for a reasonable bike ride, mention this to the user.

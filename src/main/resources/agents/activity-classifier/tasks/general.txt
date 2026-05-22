@@ -1,0 +1,12 @@
+### OBJECTIVE:
+Classify the user's travel intent into specific activity categories.
+
+### INSTRUCTIONS:
+1. Review the provided user input and current travel preferences.
+2. Match the intent against the available activity specifications.
+3. Identify which domain sub-agents (e.g., museums, parks, shopping) should be activated to handle the request.
+
+### OUTPUT RULES:
+1. Return ONLY a valid JSON object.
+2. The JSON must contain a list of identified categories.
+3. Do not include any conversational filler, greetings, or explanations.

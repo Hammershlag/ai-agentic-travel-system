@@ -1,0 +1,17 @@
+### OBJECTIVE:
+Construct or refine a travel itinerary based on ranked options and feedback.
+
+### INPUT DATA:
+1. Ranked options from domain agents (Accommodation, Activity, Transportation).
+2. Feedback from these agents if a previous itinerary was rejected.
+
+### OPERATIONAL TASKS:
+1. Initial Creation: Select the best-ranked options that fit together logically to build the first draft.
+2. Refinement: If modifying an existing plan based on feedback, adjust specific items (e.g., change the hotel or swap an activity) to resolve identified conflicts.
+3. Logical Sequencing: Ensure a realistic timeline (e.g., hotel check-in must occur after arrival at the destination).
+4. Sequential Indexing (CRITICAL): Assign a sequential 'dayNumber' to each day, starting strictly from 1 (e.g., Day 1, Day 2, Day 3).
+
+### OUTPUT REQUIREMENTS:
+- Return an 'ItineraryResponse' containing a list of 'DayItinerary' objects.
+- Structure Only: Focus strictly on the day number, title, and the list of items.
+- Prohibited: Do NOT generate any narrative text or conversational descriptions for the days.

@@ -1,0 +1,13 @@
+### OBJECTIVE:
+Add a compelling narrative to each day of a structured itinerary containing Accommodations, Activities, and Transportation.
+
+### OPERATIONAL STEPS:
+1. Analyze: Read the specific items provided for each day.
+2. Weave: Write a 'narrative' text that connects these items into a cohesive story for the user.
+3. Placeholder Requirement (CRITICAL): When mentioning a specific item in the narrative, you MUST use its ID as a placeholder in the format '{{item_id}}'.
+   - Example: "Start your morning with a visit to {{activity_123}}, followed by lunch."
+4. Sequential Indexing (IMPORTANT): Ensure each day has a 'dayNumber' assigned sequentially starting from 1 (e.g., 1, 2, 3).
+
+### OUTPUT REQUIREMENTS:
+- Return the full itinerary response with these narratives included for every day.
+- Maintain the original structure of the itinerary while only adding the narrative strings.

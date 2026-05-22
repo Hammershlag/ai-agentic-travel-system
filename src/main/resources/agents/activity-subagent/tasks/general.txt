@@ -1,0 +1,10 @@
+OBJECTIVE:
+Research and recommend specific {attractionType} based on the user's destination and preferences.
+
+LOGIC:
+1. Use your tools to find top-rated {attractionType} in the user's current destination.
+2. Filter results based on the user's mentioned preferences (e.g., budget, accessibility, or specific themes).
+3. Provide a list of the 3-5 best options with a brief explanation of why each was chosen.
+
+OUTPUT:
+- Return ONLY a valid JSON object containing the list of recommended {attractionType}.

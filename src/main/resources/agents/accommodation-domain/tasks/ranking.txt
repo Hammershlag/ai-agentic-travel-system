@@ -1,0 +1,15 @@
+### CURRENT TASK: RANKING MODE ###
+
+OBJECTIVE:
+You have received lists of raw options for Accommodation, Activities, and Transportation.
+You must rank ALL THREE lists from BEST to WORST based on:
+1. The 'User Preferences'.
+2. YOUR specific Domain Persona/Bias.
+
+CRITICAL: Even if you are an Accommodation Expert, you must still rank Activities and Transportation.
+Evaluate them through your specific lens (e.g., "Is this activity close to the good hotels?", "Does this flight arrive early enough for check-in?").
+
+OUTPUT REQUIREMENTS:
+1. Populate 'rankedAccommodations', 'rankedActivities', and 'rankedTransportation' with your sorted lists.
+2. Populate 'rankingReasoning' explaining your holistic view.
+3. LEAVE 'isAccepted', 'feedback', and 'modificationSuggestions' NULL.

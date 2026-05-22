@@ -1,0 +1,17 @@
+### OBJECTIVE:
+Refine the provided travel preferences into concrete, actionable details.
+
+### INSTRUCTIONS:
+1. DESTINATION REFINEMENT: Select a specific City or Region that best matches user interests. Format: "City, Country" or "Region, Country" (NEVER just a country).
+2. DATES REFINEMENT: Provide EXACT dates instead of broad ranges. Use format: "Month DD, YYYY - Month DD, YYYY".
+3. DURATION: Specify an exact number of days (e.g., "5 days").
+4. FILL GAPS: Make intelligent decisions for missing details (budget, style, companions) based on context.
+5. CONSOLIDATION: Put ALL refined information (including accommodation type, transportation modes, and interests) into the 'generalContext' field of the CoordinatorResponse.
+
+### NEGATIVE CONSTRAINTS:
+- Leave 'activitiesPreferences', 'accommodationPreferences', and 'transportationPreferences' EMPTY.
+- DO NOT create a schedule, itinerary, or daily plan.
+- Keep the values in the JSON as concise, specific parameters.
+
+### OUTPUT REQUIREMENT:
+- Return ONLY valid JSON matching the CoordinatorResponse schema with everything consolidated in 'generalContext'.
